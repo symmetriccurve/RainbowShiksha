@@ -38,6 +38,9 @@ const titleOverrides: Record<string, string> = {
   "boya-ramudu-fee-support_2023": "Boya Ramudu – Fee Support",
   "puli-laxmi-durga-fee-support_2023": "Puli Lakshmi Durga – Fee Support",
   "ramulu-fee-support": "Ramulu – Fee Support",
+  "childrens-day-celebrations_11-2026@medchal":
+    "Children's Day Celebrations",
+  "mounika-ssc-fee-cheque_11-2026@adoni": "Mounika – SSC Fee Cheque",
 };
 
 const UNDATED = "Other";
@@ -48,6 +51,7 @@ type EventSection = {
   slug: string;
   title: string;
   year: string | null;
+  month: number | null;
   meta: string;
   photos: MediaItem[];
 };
@@ -82,6 +86,7 @@ const parseSlug = (slug: string) => {
   return {
     event,
     year: year ?? null,
+    month: month ? Number(month) : null,
     meta: [location && prettify(location), monthName]
       .filter(Boolean)
       .join(" · "),
@@ -96,10 +101,11 @@ const buildSections = (): EventSection[] => {
   }
   return Object.entries(bySlug)
     .map(([slug, files]) => {
-      const { event, year, meta } = parseSlug(slug);
+      const { event, year, month, meta } = parseSlug(slug);
       return {
         slug,
         year,
+        month,
         meta,
         title: titleOverrides[slug] ?? prettify(event),
         photos: files
@@ -109,7 +115,15 @@ const buildSections = (): EventSection[] => {
           .map((f) => ({ url: f.url, isVideo: isVideoPath(f.path) })),
       };
     })
-    .sort((a, b) => a.title.localeCompare(b.title));
+    .sort((a, b) => {
+      if (a.year !== b.year) {
+        if (!a.year) return 1;
+        if (!b.year) return -1;
+        return Number(b.year) - Number(a.year);
+      }
+      if (a.month !== b.month) return (b.month ?? 0) - (a.month ?? 0);
+      return a.title.localeCompare(b.title);
+    });
 };
 
 // Newest year first; undated folders go last
