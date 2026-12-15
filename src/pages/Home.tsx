@@ -49,13 +49,6 @@ const Home: React.FC = () => {
 
   const upcomingEvents = [
     {
-      title: "Children's Day Celebration 2026",
-      date: "November 14, 2026",
-      location: "Hyderabad & Kurnool",
-      description:
-        "As children represent our future generation, we are honored to organize a special Children\'s Day celebration across Hyderabad and Kurnool. This meaningful event will focus on sharing invaluable guidance and inspiring young minds with the timeless importance of moral values and ethics that shape responsible, meaningful lives in our society.",
-    },
-    {
       title: "National Youth Day Celebration 2027",
       date: "January 14, 2027",
       location: "Hyderabad",
